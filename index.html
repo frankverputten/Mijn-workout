@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143057">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Mijn Workout</title>
+<style>
+:root{--navy:#143057;--green:#1f6f43;--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dfe4ec;--warn:#fff6dd}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:14px 14px 12px;box-shadow:0 2px 10px #0002}
+.headrow{display:flex;justify-content:space-between;align-items:center}.menuBtn{border:0;background:#ffffff22;color:#fff;border-radius:10px;padding:9px 11px;font-size:1.2rem}
+header h1{margin:0;font-size:1.25rem}.tabs{display:flex;gap:8px;overflow:auto;margin-top:10px}.tab{border:0;border-radius:999px;padding:9px 13px;background:#ffffff22;color:#fff;white-space:nowrap}.tab.active{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:14px;box-shadow:0 4px 16px #2030400a}.card.done{opacity:.72}#coachCard{border-left:5px solid var(--green)}
+.card-head{display:flex;gap:12px;align-items:flex-start}.check{width:24px;height:24px;margin-top:2px}.title{flex:1}.title h2{font-size:1.04rem;margin:0}.meta{font-size:.86rem;color:var(--muted);margin-top:3px}
+.badge{display:inline-block;background:#edf2f7;border-radius:999px;padding:4px 8px;font-size:.75rem;margin-top:6px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.field label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px}.field input,.field select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:1rem}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:var(--navy)}ol{padding-left:22px;margin:8px 0}.cues{background:#f0f6f2;border-radius:10px;padding:9px 11px;margin-top:8px}.knee{background:var(--warn);border-radius:10px;padding:9px 11px;margin-top:8px}
+.action{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px}.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.progress{background:#e8edf4;border-radius:999px;height:10px;overflow:hidden;margin:8px 0 16px}.progress>div{height:100%;background:var(--green);width:0}
+.drawer{position:fixed;inset:0;z-index:20;display:none}.drawer.open{display:block}.shade{position:absolute;inset:0;background:#0007}.panel{position:absolute;right:0;top:0;bottom:0;width:min(88vw,380px);background:#fff;padding:18px;overflow:auto}.panel h2{margin-top:0}.menuItem{display:block;width:100%;text-align:left;padding:13px;border:0;background:#fff;border-bottom:1px solid var(--line);font-size:1rem}
+.section{display:none}.section.active{display:block}
+.logrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.small{font-size:.82rem;color:var(--muted)}.focusBtns{display:flex;gap:8px;flex-wrap:wrap}.focusBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px}.focusBtn.active{background:var(--navy);color:#fff}
+.altbox{margin-top:10px;padding:10px;border:1px dashed #aeb8c6;border-radius:10px}.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="headrow"><h1>Mijn Workout</h1><button class="menuBtn" id="menuBtn">☰</button></div>
+  <div class="tabs">
+    <button class="tab active" data-view="warming">Warming-up</button>
+    <button class="tab" data-view="A">Training A</button>
+    <button class="tab" data-view="B">Training B</button>
+    <button class="tab" data-view="activity">Sportlog</button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="shade" id="shade"></div>
+  <div class="panel">
+    <h2>Menu</h2>
+    <button class="menuItem" data-section="settings">Instellingen</button>
+    <button class="menuItem" data-section="insights">Trainingsinzichten</button>
+    <button class="menuItem" data-section="help">Knie & gebruik</button>
+    <button class="menuItem" id="closeMenu">Sluiten</button>
+
+    <div id="settings" class="section">
+      <h3>Instellingen</h3>
+      <div class="field"><label>Standaard trainingsduur</label>
+        <select id="duration">
+          <option value="45">Kort · ±45 min</option>
+          <option value="60">Normaal · 60–75 min</option>
+          <option value="90">Uitgebreid · 75–90 min</option>
+        </select>
+      </div>
+      <p class="small">De gekozen duur blijft staan voor je volgende sessie. Kort toont alleen de kern; normaal toont de basis; uitgebreid toont alles.</p>
+    </div>
+
+    <div id="insights" class="section">
+      <h3>Trainingsinzichten</h3>
+      <div id="insightContent"></div>
+    </div>
+
+    <div id="help" class="section">
+      <h3>Knie & gebruik</h3>
+      <p>Alle oefeningen mogen, maar diepe knieflexie en lang knielen zijn niet prettig. Daarom gebruikt de app een comfortabele diepte als uitgangspunt en toont zij knievriendelijke varianten.</p>
+      <p>Stop bij scherpe pijn, duidelijke zwelling of instabiliteit. Een spiervermoeid gevoel is iets anders dan gewrichtspijn.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="toolbar">
+    <button class="action primary" id="startBtn">Start / hervat training</button>
+    <button class="action" id="resetBtn">Nieuwe training</button>
+  </div>
+  <div id="coachCard" class="card">
+    <div class="card-head">
+      <div class="title">
+        <h2>Coachadvies</h2>
+        <div id="coachText" class="meta">Advies wordt geladen…</div>
+      </div>
+    </div>
+    <div id="coachActions" class="toolbar" style="margin-top:12px;margin-bottom:0"></div>
+  </div>
+  <div id="focusArea" class="card hidden">
+    <b>Extra focus vandaag</b>
+    <div class="focusBtns" style="margin-top:8px">
+      <button class="focusBtn" data-focus="none">Geen</button>
+      <button class="focusBtn" data-focus="chest">Borst</button>
+      <button class="focusBtn" data-focus="back">Rug</button>
+      <button class="focusBtn" data-focus="legs">Benen</button>
+    </div>
+    <div id="focusSuggestion" class="small" style="margin-top:8px"></div>
+  </div>
+  <div id="summary"></div>
+  <div class="progress"><div id="bar"></div></div>
+  <section id="content"></section>
+</main>
+
+<script>
+let data, view='warming';
+const stateKey='myWorkoutV2';
+let store=JSON.parse(localStorage.getItem(stateKey)||'{"settings":{"duration":"60"},"sessions":[],"activity":[]}');
+store.settings ||= {duration:"60"}; store.sessions ||= []; store.activity ||= [];
+let current = store.current || {date:new Date().toISOString().slice(0,10), checks:{}, values:{}, swaps:{}, focus:"none"};
+function save(){store.current=current;localStorage.setItem(stateKey,JSON.stringify(store));updateProgress();if(data)renderCoach();}
+function idFor(v,i){return `${v}-${i}`;}
+function visibleCount(total){
+  const d=store.settings.duration;
+  if(d==="45") return Math.min(total,5);
+  if(d==="60") return Math.min(total,7);
+  return total;
+}
+function patternLabel(p){return p&&data.library[p]?data.library[p].label:"";}
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const c=document.getElementById('content');
+  document.getElementById('focusArea').classList.toggle('hidden', !['A','B'].includes(view));
+  if(view==='activity'){renderActivity();return;}
+  const items=data[view], count=visibleCount(items.length);
+  c.innerHTML=items.slice(0,count).map((x,i)=>{
+    const id=idFor(view,i), done=!!current.checks[id], vals=current.values[id]||{}, swap=current.swaps[id]||"";
+    const displayName=swap||x.name;
+    const alts=x.pattern&&data.library[x.pattern]?data.library[x.pattern].alternatives:[];
+    return `<article class="card ${done?'done':''}">
+      <div class="card-head">
+        <input class="check" type="checkbox" data-id="${id}" ${done?'checked':''}>
+        <div class="title"><h2>${i+1}. ${displayName}</h2><div class="meta">${x.sets} · ${x.material}</div>
+        ${x.pattern?`<span class="badge">${patternLabel(x.pattern)}</span>`:''}</div>
+      </div>
+      ${view==='warming'?'':`<div class="quick">
+        <div class="field"><label>Gewicht (kg)</label><input inputmode="decimal" data-id="${id}" data-k="kg" value="${vals.kg||''}" placeholder="bijv. 60"></div>
+        <div class="field"><label>Reps / tijd</label><input data-id="${id}" data-k="reps" value="${vals.reps||x.default_reps||''}"></div>
+      </div>`}
+      <details><summary>Uitvoering</summary>
+        <ol>${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
+        <div class="cues"><b>Let op:</b> ${x.cues.join(' · ')}</div>
+        ${x.knee_note?`<div class="knee"><b>Knievriendelijk:</b> ${x.knee_note}</div>`:''}
+      </details>
+      ${alts.length?`<div class="altbox"><b>Alternatief nodig?</b>
+        <div class="field" style="margin-top:7px"><select data-swap="${id}">
+          <option value="">Gebruik standaard: ${x.name}</option>
+          ${alts.map(a=>`<option ${swap===a?'selected':''}>${a}</option>`).join('')}
+        </select></div>
+        <div class="small">Je wisselt binnen hetzelfde bewegingspatroon.</div></div>`:''}
+      ${view==='warming'?'':`<textarea data-id="${id}" data-k="note" placeholder="Notitie of pijnscore...">${vals.note||''}</textarea>`}
+    </article>`;
+  }).join('');
+  bindInputs();updateProgress();renderFocus();
+}
+function bindInputs(){
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    el.addEventListener(el.type==='checkbox'?'change':'input',e=>{
+      const id=e.target.dataset.id;
+      if(e.target.type==='checkbox') current.checks[id]=e.target.checked;
+      else {current.values[id] ||= {}; current.values[id][e.target.dataset.k]=e.target.value;}
+      save(); e.target.closest('.card')?.classList.toggle('done',!!current.checks[id]);
+    });
+  });
+  document.querySelectorAll('[data-swap]').forEach(el=>el.onchange=e=>{current.swaps[e.target.dataset.swap]=e.target.value;save();render();});
+}
+function updateProgress(){
+  if(view==='activity')return;
+  const items=data[view]||[], count=visibleCount(items.length);
+  const done=items.slice(0,count).filter((_,i)=>current.checks[idFor(view,i)]).length;
+  document.getElementById('summary').textContent=`${done} van ${count} afgevinkt · ${store.settings.duration==="45"?"kort":store.settings.duration==="60"?"normaal":"uitgebreid"}`;
+  document.getElementById('bar').style.width=`${count?done/count*100:0}%`;
+}
+function renderFocus(){
+  document.querySelectorAll('.focusBtn').forEach(b=>b.classList.toggle('active',b.dataset.focus===current.focus));
+  const map={none:"Geen extra oefening toegevoegd.",chest:"Suggestie: cable fly of chest press machine · 2–3 × 10–15.",back:"Suggestie: lat pulldown of reverse fly · 2–3 × 10–15.",legs:"Suggestie: step-up of leg extension binnen comfortabele hoek · 2–3 × 10–15."};
+  document.getElementById('focusSuggestion').textContent=map[current.focus||"none"];
+}
+document.querySelectorAll('.focusBtn').forEach(b=>b.onclick=()=>{current.focus=b.dataset.focus;save();renderFocus();});
+function renderActivity(){
+  document.getElementById('summary').textContent='Registreer ook boulderen of fietsen';
+  document.getElementById('bar').style.width='0';
+  const c=document.getElementById('content');
+  c.innerHTML=`<div class="card">
+    <div class="field"><label>Datum</label><input id="actDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div class="field" style="margin-top:8px"><label>Activiteit</label>
+      <select id="actType"><option>Sportschool</option><option>Boulderen</option><option>Wielrennen</option><option>Rustdag</option></select>
+    </div>
+    <div class="field" style="margin-top:8px"><label>Duur (minuten, optioneel)</label><input id="actDuration" inputmode="numeric"></div>
+    <textarea id="actNote" placeholder="Korte notitie..." style="margin-top:8px"></textarea>
+    <button class="action primary" id="addAct" style="margin-top:8px">Toevoegen</button>
+  </div>
+  <div class="card"><b>Recente activiteiten</b><div id="actList"></div></div>`;
+  document.getElementById('addAct').onclick=()=>{store.activity.unshift({date:actDate.value,type:actType.value,duration:actDuration.value,note:actNote.value});save();renderActivity();};
+  document.getElementById('actList').innerHTML=store.activity.slice(0,20).map(a=>`<div class="logrow"><div><b>${a.type}</b><div class="small">${a.date}${a.duration?` · ${a.duration} min`:''}${a.note?` · ${a.note}`:''}</div></div></div>`).join('')||'<p class="small">Nog niets geregistreerd.</p>';
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
+document.getElementById('resetBtn').onclick=()=>{
+  if(['A','B'].includes(view)){
+    const completed={date:current.date,type:view,focus:current.focus,checks:current.checks,values:current.values,swaps:current.swaps};
+    store.sessions.unshift(completed);
+  }
+  current={date:new Date().toISOString().slice(0,10),checks:{},values:{},swaps:{},focus:"none"};save();render();
+};
+document.getElementById('startBtn').onclick=()=>{if(view==='activity')view='A';render();};
+const drawer=document.getElementById('drawer');
+menuBtn.onclick=()=>drawer.classList.add('open');shade.onclick=closeMenu.onclick=()=>drawer.classList.remove('open');
+document.querySelectorAll('.menuItem[data-section]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(b.dataset.section).classList.add('active');
+  if(b.dataset.section==='insights') renderInsights();
+});
+duration.value=store.settings.duration; duration.onchange=e=>{store.settings.duration=e.target.value;save();render();};
+function renderInsights(){
+  const gym=store.sessions.length;
+  const acts=store.activity.reduce((m,a)=>(m[a.type]=(m[a.type]||0)+1,m),{});
+  insightContent.innerHTML=`<p><b>Afgeronde gymsessies:</b> ${gym}</p>
+    <p><b>Boulderen geregistreerd:</b> ${acts.Boulderen||0}</p>
+    <p><b>Wielrennen geregistreerd:</b> ${acts.Wielrennen||0}</p>
+    <p class="small">Uitgebreidere voortgangsgrafieken kunnen later worden toegevoegd zodra er voldoende trainingsdata is.</p>`;
+}
+
+function daysSince(dateStr){
+  if(!dateStr) return null;
+  const d=new Date(dateStr+"T12:00:00");
+  const now=new Date();
+  return Math.max(0, Math.floor((now-d)/(1000*60*60*24)));
+}
+function lastSessionOfType(type){
+  return store.sessions.find(s=>s.type===type);
+}
+function totalThisWeek(type){
+  const now=new Date(), day=(now.getDay()+6)%7;
+  const monday=new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate()-day);
+  const gym=store.sessions.filter(s=>new Date(s.date)>=monday && (!type || s.type===type)).length;
+  const acts=store.activity.filter(a=>new Date(a.date)>=monday && (!type || a.type===type)).length;
+  return gym+acts;
+}
+function nextTrainingAdvice(){
+  const lastA=lastSessionOfType("A");
+  const lastB=lastSessionOfType("B");
+  if(!lastA && !lastB) return "A";
+  if(!lastA) return "A";
+  if(!lastB) return "B";
+  return new Date(lastA.date) <= new Date(lastB.date) ? "A" : "B";
+}
+function progressionTip(type){
+  const last=lastSessionOfType(type);
+  if(!last) return "Begin rustig en houd 2–3 herhalingen over.";
+  const completed=Object.values(last.checks||{}).filter(Boolean).length;
+  if(completed>=6) return "Laatste sessie was grotendeels compleet: probeer bij 1–2 hoofdoefeningen +1 rep of +2,5 kg.";
+  if(completed>=4) return "Herhaal ongeveer dezelfde gewichten en probeer één extra set of herhaling af te maken.";
+  return "Houd de belasting gelijk of iets lager en focus op techniek en een complete sessie.";
+}
+function renderCoach(){
+  const next=nextTrainingAdvice();
+  const latest=[...store.sessions].sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+  const since=latest?daysSince(latest.date):null;
+  const bike=totalThisWeek("Wielrennen");
+  const boulder=totalThisWeek("Boulderen");
+  const gym=totalThisWeek();
+  let intro = latest ? `Laatste gymsessie: ${since===0?"vandaag":since===1?"gisteren":since+" dagen geleden"}.` : "Nog geen gymsessie geregistreerd.";
+  let recovery;
+  if(since===0) recovery="Vandaag liever herstellen of alleen licht bewegen.";
+  else if(since===1) recovery="Een korte of normale sessie kan, afhankelijk van spierpijn en energie.";
+  else if(since!==null && since>=5) recovery="Je bent waarschijnlijk voldoende hersteld; een normale sessie ligt voor de hand.";
+  else recovery="Kies op gevoel tussen kort en normaal.";
+  if(bike+boulder>=2) recovery+=" Je hebt deze week al meerdere andere sportmomenten gelogd.";
+  document.getElementById("coachText").innerHTML=
+    `<b>Advies: Training ${next}</b><br>${intro} ${recovery}<br><span class="small">${progressionTip(next)}</span>`;
+  document.getElementById("coachActions").innerHTML=
+    `<button class="action primary" id="coachStart">Start Training ${next}</button>
+     <button class="action" id="coachShort">Maak deze sessie kort</button>`;
+  document.getElementById("coachStart").onclick=()=>{view=next;render();};
+  document.getElementById("coachShort").onclick=()=>{store.settings.duration="45";duration.value="45";save();render();};
+}
+
+fetch('workouts.json').then(r=>r.json()).then(j=>{data=j;render();renderCoach();});
+if('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+</script>
+</body></html>

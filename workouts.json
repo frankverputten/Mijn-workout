@@ -1,0 +1,558 @@
+{
+  "warming": [
+    {
+      "name": "Rustig fietsen of roeien",
+      "sets": "5 minuten",
+      "material": "Fiets of roeier",
+      "pattern": "",
+      "default_reps": "5 min",
+      "steps": [
+        "Start rustig.",
+        "Verhoog licht tot je warm wordt.",
+        "Je moet nog normaal kunnen praten."
+      ],
+      "cues": [
+        "Niet sprinten",
+        "Schouders ontspannen"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "World’s Greatest Stretch",
+      "sets": "3–4 per kant",
+      "material": "Matje",
+      "pattern": "",
+      "default_reps": "4",
+      "steps": [
+        "Stap groot naar voren in een lunge.",
+        "Plaats beide handen binnen de voorste voet.",
+        "Breng de elleboog rustig richting vloer, maar ga niet diep als de knie protesteert.",
+        "Draai open en reik met dezelfde arm omhoog.",
+        "Wissel van kant."
+      ],
+      "cues": [
+        "Niet forceren",
+        "Voorste voet plat",
+        "Stop vóór diepe knieflexie"
+      ],
+      "knee_note": "Knievriendelijk: houd de voorste knie minder diep gebogen en leg de achterste knie niet op de vloer."
+    },
+    {
+      "name": "Cat-Cow",
+      "sets": "8–10 herhalingen",
+      "material": "Matje",
+      "pattern": "",
+      "default_reps": "10",
+      "steps": [
+        "Ga op handen en knieën als dat comfortabel is.",
+        "Maak de rug rustig bol.",
+        "Maak daarna de rug licht hol.",
+        "Beweeg langzaam heen en weer."
+      ],
+      "cues": [
+        "Niet forceren",
+        "Kleine beweging is prima"
+      ],
+      "knee_note": "Omdat knielen niet prettig is: doe dit eventueel staand met handen op een bankje."
+    },
+    {
+      "name": "Glute Bridge",
+      "sets": "12–15 herhalingen",
+      "material": "Matje",
+      "pattern": "",
+      "default_reps": "15",
+      "steps": [
+        "Lig op je rug met gebogen knieën.",
+        "Voeten plat op heupbreedte.",
+        "Span buik en billen aan.",
+        "Duw de heupen omhoog.",
+        "Laat gecontroleerd zakken."
+      ],
+      "cues": [
+        "Niet overmatig hol trekken",
+        "Knijp bovenin de billen"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Bird Dog",
+      "sets": "6–8 per kant",
+      "material": "Matje of bankje",
+      "pattern": "",
+      "default_reps": "8",
+      "steps": [
+        "Ga op handen en knieën, of steun met handen op een bankje.",
+        "Strek één arm en het tegenovergestelde been.",
+        "Houd 2 seconden vast.",
+        "Kom rustig terug en wissel."
+      ],
+      "cues": [
+        "Heupen blijven recht",
+        "Rug neutraal"
+      ],
+      "knee_note": "Doe de oefening schuin tegen een bankje als knielen oncomfortabel is."
+    },
+    {
+      "name": "Bodyweight Squat naar bankje",
+      "sets": "10 herhalingen",
+      "material": "Bankje",
+      "pattern": "",
+      "default_reps": "10",
+      "steps": [
+        "Voeten ongeveer schouderbreed.",
+        "Zak gecontroleerd richting het bankje.",
+        "Raak het bankje licht aan.",
+        "Duw via de hele voet omhoog."
+      ],
+      "cues": [
+        "Knieën volgen tenen",
+        "Niet dieper dan comfortabel"
+      ],
+      "knee_note": "Gebruik het bankje om te voorkomen dat je te diep zakt."
+    }
+  ],
+  "A": [
+    {
+      "name": "Back Squat",
+      "sets": "4 × 5–6",
+      "material": "Squatrek, halter, schijven",
+      "pattern": "squat",
+      "default_reps": "5",
+      "steps": [
+        "Stang op de bovenrug.",
+        "Voeten ongeveer schouderbreed.",
+        "Adem in en span je romp aan.",
+        "Zak tot een comfortabele diepte.",
+        "Duw via de hele voet omhoog."
+      ],
+      "cues": [
+        "Rug neutraal",
+        "Knieën volgen tenen",
+        "Niet dieper dan pijnvrij"
+      ],
+      "knee_note": "Diepte is niet het doel. Kies een pijnvrije diepte en gebruik eventueel een box."
+    },
+    {
+      "name": "Bench Press",
+      "sets": "4 × 6–8",
+      "material": "Bank, halter, schijven",
+      "pattern": "horizontal_push",
+      "default_reps": "6",
+      "steps": [
+        "Ogen onder de stang.",
+        "Voeten stevig op de vloer.",
+        "Schouderbladen naar achteren en omlaag.",
+        "Laat de stang gecontroleerd zakken.",
+        "Duw recht omhoog."
+      ],
+      "cues": [
+        "Polsen recht",
+        "Ellebogen ongeveer 45°",
+        "Voeten blijven staan"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Romanian Deadlift",
+      "sets": "3 × 8",
+      "material": "Halter, schijven",
+      "pattern": "hinge",
+      "default_reps": "8",
+      "steps": [
+        "Sta rechtop met de stang tegen je bovenbenen.",
+        "Buig de knieën licht.",
+        "Duw de heupen naar achteren.",
+        "Laat de stang dicht langs je benen zakken.",
+        "Kom omhoog door de heupen naar voren te brengen."
+      ],
+      "cues": [
+        "Geen squat",
+        "Stang dichtbij",
+        "Rug neutraal"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Chest Supported Row",
+      "sets": "3 × 10",
+      "material": "Schuine bank, dumbbells",
+      "pattern": "horizontal_pull",
+      "default_reps": "10",
+      "steps": [
+        "Bank op 30–45 graden.",
+        "Borst tegen de bank.",
+        "Armen hangen omlaag.",
+        "Trek de dumbbells richting heupen.",
+        "Knijp de schouderbladen kort samen."
+      ],
+      "cues": [
+        "Niet rukken",
+        "Borst blijft op bank",
+        "Ellebogen langs lichaam"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Dumbbell Shoulder Press",
+      "sets": "3 × 10",
+      "material": "Bank, dumbbells",
+      "pattern": "vertical_push",
+      "default_reps": "10",
+      "steps": [
+        "Ga rechtop zitten met rugsteun.",
+        "Dumbbells naast de schouders.",
+        "Span buik en billen aan.",
+        "Duw boven het hoofd.",
+        "Laat gecontroleerd zakken."
+      ],
+      "cues": [
+        "Geen holle onderrug",
+        "Polsen boven ellebogen",
+        "Rustig tempo"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Bulgarian Split Squat",
+      "sets": "3 × 8 per been",
+      "material": "Bankje, dumbbells",
+      "pattern": "single_leg",
+      "default_reps": "8",
+      "steps": [
+        "Zet één voet achter je op een laag bankje.",
+        "Voorste voet ruim naar voren.",
+        "Zak recht naar beneden tot comfortabel.",
+        "Duw via de voorste voet omhoog.",
+        "Wissel van been."
+      ],
+      "cues": [
+        "Heupen recht",
+        "Begin licht",
+        "Niet diep forceren"
+      ],
+      "knee_note": "Gebruik een lage steun, houd je vast en beperk de diepte als de knie gevoelig is."
+    },
+    {
+      "name": "Pallof Press",
+      "sets": "3 × 12 per kant",
+      "material": "Kabelmachine",
+      "pattern": "core_anti_rotation",
+      "default_reps": "12",
+      "steps": [
+        "Kabel op borsthoogte.",
+        "Ga zijwaarts staan.",
+        "Handvat voor de borst.",
+        "Duw armen vooruit.",
+        "Voorkom dat je romp draait."
+      ],
+      "cues": [
+        "Romp stil",
+        "Buik aangespannen",
+        "Rustig uitademen"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Side Plank",
+      "sets": "3 × 30–45 sec per kant",
+      "material": "Matje",
+      "pattern": "core_lateral",
+      "default_reps": "30 sec",
+      "steps": [
+        "Steun op je onderarm.",
+        "Zet je voeten op of voor elkaar.",
+        "Til de heupen op.",
+        "Maak een rechte lijn.",
+        "Houd vast en wissel."
+      ],
+      "cues": [
+        "Heupen niet laten zakken",
+        "Schouder weg van oor"
+      ],
+      "knee_note": ""
+    }
+  ],
+  "B": [
+    {
+      "name": "Deadlift",
+      "sets": "3 × 5",
+      "material": "Halter, schijven",
+      "pattern": "hinge",
+      "default_reps": "5",
+      "steps": [
+        "Stang boven middenvoet.",
+        "Pak net buiten de benen.",
+        "Span romp aan.",
+        "Duw de vloer weg.",
+        "Kom rechtop en laat gecontroleerd zakken."
+      ],
+      "cues": [
+        "Rug neutraal",
+        "Stang dichtbij",
+        "Geen ruk"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Incline Dumbbell Bench Press",
+      "sets": "3 × 10",
+      "material": "Bank 30°, dumbbells",
+      "pattern": "horizontal_push",
+      "default_reps": "10",
+      "steps": [
+        "Bank op ongeveer 30 graden.",
+        "Dumbbells naast de borst.",
+        "Voeten stevig neer.",
+        "Duw schuin omhoog.",
+        "Laat gecontroleerd zakken."
+      ],
+      "cues": [
+        "Polsen recht",
+        "Schouderbladen naar achteren",
+        "Niet te steile bank"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Seated Cable Row",
+      "sets": "4 × 8–10",
+      "material": "Kabelmachine",
+      "pattern": "horizontal_pull",
+      "default_reps": "8",
+      "steps": [
+        "Ga rechtop zitten.",
+        "Pak de greep.",
+        "Trek de schouderbladen naar achteren.",
+        "Trek de greep richting navel.",
+        "Strek gecontroleerd uit."
+      ],
+      "cues": [
+        "Niet achterover gooien",
+        "Borst omhoog",
+        "Schouders laag"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Walking Lunges",
+      "sets": "3 × 10 stappen per been",
+      "material": "Dumbbells",
+      "pattern": "single_leg",
+      "default_reps": "10",
+      "steps": [
+        "Sta rechtop.",
+        "Stap ruim naar voren.",
+        "Zak tot comfortabel.",
+        "Duw via de voorste voet omhoog.",
+        "Stap door met het andere been."
+      ],
+      "cues": [
+        "Knie volgt tenen",
+        "Romp rechtop",
+        "Kleine pas indien prettiger"
+      ],
+      "knee_note": "Reverse lunges of step-ups zijn vaak prettiger als diepe voorwaartse lunges irriteren."
+    },
+    {
+      "name": "Lateral Raise",
+      "sets": "3 × 15",
+      "material": "Dumbbells",
+      "pattern": "shoulder_iso",
+      "default_reps": "15",
+      "steps": [
+        "Lichte dumbbells.",
+        "Ellebogen licht gebogen.",
+        "Hef tot schouderhoogte.",
+        "Pauzeer kort.",
+        "Laat langzaam zakken."
+      ],
+      "cues": [
+        "Niet zwaaien",
+        "Schouders laag",
+        "Licht gewicht"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Leg Curl",
+      "sets": "3 × 12",
+      "material": "Leg-curlmachine",
+      "pattern": "hamstring_iso",
+      "default_reps": "12",
+      "steps": [
+        "Stel de machine af.",
+        "Rol net boven de hielen.",
+        "Trek hielen richting billen.",
+        "Houd kort vast.",
+        "Laat langzaam terug."
+      ],
+      "cues": [
+        "Heupen stil",
+        "Gecontroleerd",
+        "Niet laten vallen"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "Farmer Carry",
+      "sets": "3 × 30–40 meter",
+      "material": "Dumbbells of kettlebells",
+      "pattern": "carry",
+      "default_reps": "40 m",
+      "steps": [
+        "Pak twee gelijke gewichten.",
+        "Sta rechtop.",
+        "Span je romp aan.",
+        "Loop rustig.",
+        "Zet gecontroleerd neer."
+      ],
+      "cues": [
+        "Niet scheef hangen",
+        "Kijk vooruit",
+        "Rustig tempo"
+      ],
+      "knee_note": ""
+    },
+    {
+      "name": "McGill Big 3",
+      "sets": "5 minuten",
+      "material": "Matje of bankje",
+      "pattern": "core_lateral",
+      "default_reps": "5 min",
+      "steps": [
+        "Modified curl-up.",
+        "Bird dog, eventueel tegen een bankje.",
+        "Side plank.",
+        "Werk rustig en stop bij scherpe pijn."
+      ],
+      "cues": [
+        "Kwaliteit boven tijd",
+        "Romp stabiel",
+        "Geen scherpe pijn"
+      ],
+      "knee_note": "Pas de bird dog aan met handen op een bankje om knielen te vermijden."
+    }
+  ],
+  "library": {
+    "squat": {
+      "label": "Squat / kniedominant",
+      "alternatives": [
+        "Hack squat",
+        "Leg press",
+        "Goblet squat naar bankje",
+        "Box squat",
+        "Smith machine squat"
+      ]
+    },
+    "hinge": {
+      "label": "Heupscharnier / hamstrings",
+      "alternatives": [
+        "Romanian deadlift met dumbbells",
+        "Hip thrust",
+        "45° back extension",
+        "Cable pull-through",
+        "Trap bar deadlift"
+      ]
+    },
+    "horizontal_push": {
+      "label": "Horizontaal duwen / borst",
+      "alternatives": [
+        "Dumbbell bench press",
+        "Chest press machine",
+        "Push-up",
+        "Incline chest press machine",
+        "Smith machine bench press"
+      ]
+    },
+    "vertical_push": {
+      "label": "Verticaal duwen / schouders",
+      "alternatives": [
+        "Machine shoulder press",
+        "Landmine press",
+        "Arnold press",
+        "Half-kneeling cable press",
+        "Seated neutral-grip dumbbell press"
+      ]
+    },
+    "horizontal_pull": {
+      "label": "Horizontaal trekken / rug",
+      "alternatives": [
+        "Chest-supported dumbbell row",
+        "Machine row",
+        "One-arm cable row",
+        "Dumbbell row",
+        "Inverted row"
+      ]
+    },
+    "vertical_pull": {
+      "label": "Verticaal trekken / lats",
+      "alternatives": [
+        "Lat pulldown",
+        "Assisted pull-up",
+        "Neutral-grip pulldown",
+        "Single-arm lat pulldown",
+        "Straight-arm pulldown"
+      ]
+    },
+    "single_leg": {
+      "label": "Eenzijdige beenkracht",
+      "alternatives": [
+        "Step-up",
+        "Reverse lunge",
+        "Split squat",
+        "Single-leg press",
+        "Supported Bulgarian split squat"
+      ]
+    },
+    "hamstring_iso": {
+      "label": "Hamstrings isolatie",
+      "alternatives": [
+        "Seated leg curl",
+        "Lying leg curl",
+        "Nordic curl regressie",
+        "Swiss-ball leg curl",
+        "Cable leg curl"
+      ]
+    },
+    "core_anti_rotation": {
+      "label": "Core / anti-rotatie",
+      "alternatives": [
+        "Cable chop",
+        "Suitcase carry",
+        "Dead bug met band",
+        "Bear plank shoulder tap",
+        "Half-kneeling Pallof press"
+      ]
+    },
+    "core_lateral": {
+      "label": "Core / zijwaartse stabiliteit",
+      "alternatives": [
+        "Suitcase carry",
+        "Copenhagen plank regressie",
+        "Side plank vanaf knieën",
+        "Offset farmer carry",
+        "Standing cable hold"
+      ]
+    },
+    "carry": {
+      "label": "Carry / romp en grip",
+      "alternatives": [
+        "Suitcase carry",
+        "Front-rack carry",
+        "Trap-bar carry",
+        "Overhead carry licht",
+        "Sled push"
+      ]
+    },
+    "shoulder_iso": {
+      "label": "Schouder isolatie",
+      "alternatives": [
+        "Cable lateral raise",
+        "Machine lateral raise",
+        "Lean-away lateral raise",
+        "Scaption raise",
+        "Rear-delt fly"
+      ]
+    }
+  }
+}
